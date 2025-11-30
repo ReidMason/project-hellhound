@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3 uid="uid://c1rmpik2vp06m"]
+
+[ext_resource type="Texture2D" uid="uid://oed8l7bqus4f" path="res://resources/assets/sprites/slime_purple.png" id="1_371uh"]
+[ext_resource type="Script" uid="uid://kkwxjl825mf2" path="res://scenes/Slime.cs" id="1_p2gj0"]
+[ext_resource type="PackedScene" uid="uid://c6beb14uabosh" path="res://scenes/health_bar.tscn" id="3_n6pvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2gj0"]
+atlas = ExtResource("1_371uh")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6pvg"]
+atlas = ExtResource("1_371uh")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("1_371uh")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("1_371uh")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fd6lc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2gj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6pvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_371uh"]
+size = Vector2(10, 12)
+
+[node name="Slime" type="CharacterBody2D" node_paths=PackedStringArray("_healthBar")]
+collision_mask = 2
+script = ExtResource("1_p2gj0")
+_healthBar = NodePath("HealthBar")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fd6lc")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_371uh")
+
+[node name="HealthBar" parent="." instance=ExtResource("3_n6pvg")]
