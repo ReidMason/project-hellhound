@@ -12,7 +12,8 @@ public partial class Slime : CharacterBody2D
 	{
 		AddToGroup(CollisionGroups.Enemies);
 		
-		_healthBar.Initialise(Die);
+		// _healthBar.Initialise(Die);
+		_healthBar.Death += Die;
 	}
 
 	public override void _PhysicsProcess(double delta)

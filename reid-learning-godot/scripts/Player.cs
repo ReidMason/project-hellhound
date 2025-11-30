@@ -28,15 +28,15 @@ public partial class Player : CharacterBody2D
 		
 		_iFrameTimer.Timeout += () => _isInvulnerable = false;
 		
-		_healthBar.Initialise(Die);
+		_healthBar.Death += Die;
 	}
 	
 	public void Damage(double amount)
 	{
 		if (_isInvulnerable) return;
 		
-		_healthBar.Damage(amount);
 		_isInvulnerable = true;
+		_healthBar.Damage(amount);
 		_iFrameTimer.Start();
 	}
 	
